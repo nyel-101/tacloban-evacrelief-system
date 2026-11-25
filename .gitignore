@@ -1,0 +1,20 @@
+# Protect Firebase Service Account Secrets (IAS / Chapter 4.2.1)
+backend/serviceAccountKey.json
+*.json.key
+.env
+
+# Local databases & Python cache
+backend/*.db
+backend/*.db-wal
+backend/*.db-shm
+**/__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Node modules & build
+frontend/node_modules/
+frontend/dist/
+
+serviceAccountKey.json
+**/serviceAccountKey.json

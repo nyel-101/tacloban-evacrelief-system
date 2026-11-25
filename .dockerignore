@@ -1,0 +1,10 @@
+**/node_modules
+**/__pycache__
+**/*.pyc
+backend/*.db
+backend/*.db-wal
+backend/*.db-shm
+backend/serviceAccountKey.json
+.git
+.venv
+venv

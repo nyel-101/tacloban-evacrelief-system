@@ -1,0 +1,46 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // =========================================================================
+    // Tacloban CDRRMO Evacuation & Relief System — Least-Privilege Rules
+    // All authenticated & RBAC-validated reads/writes go exclusively through
+    // the hardened Python FastAPI backend (Firebase Admin SDK).
+    // Direct unauthenticated/public browser access is strictly DENIED.
+    // =========================================================================
+
+    match /evacuation_centers/{docId} {
+      allow read, write: if false;
+    }
+
+    match /evacuees/{docId} {
+      // Encrypted PII (RA 10173) — zero direct client access permitted
+      allow read, write: if false;
+    }
+
+    match /resources/{docId} {
+      allow read, write: if false;
+    }
+
+    match /community_needs/{docId} {
+      allow read, write: if false;
+    }
+
+    // Append-only immutable audit collections
+    match /distribution_logs/{docId} {
+      allow read, write, update, delete: if false;
+    }
+
+    match /stock_in_logs/{docId} {
+      allow read, write, update, delete: if false;
+    }
+
+    match /security_audit_logs/{docId} {
+      allow read, write, update, delete: if false;
+    }
+
+    // Default deny-all rule
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
